@@ -27,24 +27,24 @@ models:
   default: gpt-6.3-astra
   readiness: null         # Inherits default when null
   implementation: null
-  review: gemini-4-neon   # Cross-model family default for independent peer code review
+  review: claude-opus-5.6  # Independent peer code review
   feedback: null
   ci_fix: null
   conflict_resolution: null
   followup: null
 
 reasoning_effort:
-  default: null           # none | minimal | low | medium | high | xhigh | max
-  readiness: null
-  implementation: null
+  default: high           # none | minimal | low | medium | high | xhigh | max
+  readiness: medium
+  implementation: max
   review: null
   feedback: null
   ci_fix: null
   conflict_resolution: null
-  followup: null
+  followup: low
 
 context_tier:
-  default: null           # default | long_context
+  default: long_context   # default | long_context
   readiness: null
   implementation: null
   review: null

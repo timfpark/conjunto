@@ -7,3 +7,4 @@ not guarantees about the current implementation.
   and read the relevant decision summaries and amendments.
 - For work under `docs/`, read [docs/AGENTS.md](./docs/AGENTS.md) before
   editing and follow the additional guidance for the directory you are in.
+- Run [tools/check](./tools/check) to validate changes.

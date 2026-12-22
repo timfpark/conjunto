@@ -2,7 +2,7 @@
 title: Architecture Decision Records
 description: Index of architectural decisions
 author: Tim Park
-ms.date: 2026-12-09
+ms.date: 2026-12-22
 ms.topic: reference
 keywords:
   - adr
@@ -22,9 +22,11 @@ alongside the delivery work they unblock.
 
 Every subsystem shares this log and its numbering, including decisions that
 affect only one subsystem. ADR and backlog numbers are independent. Each record
-starts with a `Decision summary` so contributors and coding agents can read the
-active rules without paging through rejected options, and lists the subsystems
-it governs in its `subsystems` frontmatter repeated in the `Subsystems` column below.
+starts with a concise and highly readable `Decision summary` so contributors
+and coding agents can read the active decisions without paging through
+rejected options, and lists the subsystems it governs in its `subsystems`
+frontmatter repeated in the `Subsystems` column below.
+
 When a new ADR amends one or more earlier ADRs, record the amendment
 bidirectionally: list `amends [ADR NNNN](./NNNN-slug.md)` on the new ADR's
 `Status` line and add `amended YYYY-MM-DD by [ADR NNNN](./NNNN-slug.md)` to
@@ -34,3 +36,5 @@ each amended ADR's `Status` line.
 
 | ADR                                                                            | Title                                                                                                 | Subsystems                                    | Summary                                                                                                                                                                     | Status   |
 |--------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| [0001](./0001-decentralized-local-first-storage.md)                            | Decentralized, local-first storage                                                                    | Storage, Filesystem, Versioning, Networking   | Participants set storage limits and choose what to keep. They read and verify retained data and stage edits offline. Fetching or confirming other copies requires peers.    | Accepted |
+| [0002](./0002-immutable-content-addressed-merkle-dags.md)                      | Immutable, content-addressed Merkle DAGs                                                              | Storage, Filesystem, Versioning               | A root hash identifies an immutable edition. Readers can verify one page by checking its path from the root. Edits create a new root and reuse unchanged objects.           | Accepted |
